@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proyecto: Inteligencia Artificial — EDUARDO ANTONIO RIVERA DELGADO</title>
+
+  <style>
+    :root {
+      --bg-1: #0a0f1f;
+      --bg-2: #111827;
+      --accent: #00ffff;
+      --accent-dark: #008b8b;
+      --text-1: #cbd5e1;
+      --heading: #ffffff;
+      --gradient: linear-gradient(90deg, #00ffff, #00bfff, #7fffd4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: all 0.3s ease-in-out;
+    }
+
+    body {
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0b132b, #0a0f1f);
+      color: var(--text-1);
+      line-height: 1.8;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: var(--gradient);
+      color: var(--bg-2);
+      text-align: center;
+      padding: 2rem;
+      border-bottom: 5px solid var(--accent-dark);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00ffff; }
+      to { text-shadow: 0 0 25px #00bfff; }
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      background-color: #0f172a;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--accent-dark);
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+    }
+
+    nav a:hover {
+      background-color: var(--accent-dark);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1100px;
+      margin: auto;
+      /* --- MODIFICACIÓN INICIADA --- */
+      /* Añadido padding-top para evitar que el contenido sea cubierto por la barra de navegación fija */
+      padding-top: 5rem; 
+      /* --- MODIFICACIÓN FINALIZADA --- */
+    }
+
+    section {
+      margin-bottom: 3rem;
+      background-color: rgba(17, 24, 39, 0.95);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    }
+
+    h2 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+      border-left: 6px solid var(--accent-dark);
+      padding-left: 0.7rem;
+    }
+
+    h3 { color: var(--heading); }
+
+    p {
+      margin-bottom: 1rem;
+      text-align: justify;
+      font-size: 1.05rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 2px solid var(--accent-dark);
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+    }
+
+    iframe {
+      width: 100%;
+      height: 315px;
+      border-radius: 12px;
+      border: none;
+      margin-top: 1rem;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    }
+
+    ul li {
+      margin-bottom: 0.5rem;
+      list-style-type: "🤖 ";
+    }
+
+    .contacto form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contacto input, .contacto textarea {
+      padding: 0.9rem;
+      border: 1px solid var(--accent-dark);
+      border-radius: 10px;
+      background-color: #0b132b;
+      color: var(--text-1);
+    }
+
+    .contacto button {
+      padding: 0.8rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--gradient);
+      color: var(--bg-2);
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+    }
+
+    .contacto button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.7);
+    }
+
+    footer {
+      background-color: #0f172a;
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 3px solid var(--accent);
+      color: var(--text-1);
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.8rem; }
+      nav { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Proyecto: Inteligencia Artificial</h1>
+    <h3>Elaborado por: Eduardo Antonio Rivera Delgado</h3>
+    <p>Institución: Marcos Gómez Núñez — Materia: Informática</p>
+  </header>
+
+  <nav>
+    <a href="#introduccion">Introducción</a>
+    <a href="#historia">Historia</a>
+    <a href="#aplicaciones">Aplicaciones</a>
+    <a href="#futuro">Futuro</a>
+    <a href="#videos">Videos</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <main>
+    <section id="introduccion">
+      <h2>Introducción</h2>
+      <p>
+        La <strong>Inteligencia Artificial (IA)</strong> es una de las ramas más revolucionarias de la informática moderna. 
+        Su objetivo principal es desarrollar máquinas y programas capaces de pensar, aprender y tomar decisiones 
+        como lo haría un ser humano. Gracias a la IA, las computadoras ya no solo procesan información, sino que 
+        pueden analizar, predecir y adaptarse a nuevas situaciones.
+      </p>
+      <p>
+        Este proyecto busca explicar cómo la inteligencia artificial ha evolucionado a lo largo de la historia, 
+        sus múltiples aplicaciones en la vida diaria y cómo está transformando áreas como la medicina, la educación, 
+        la industria y el entretenimiento. La IA representa no solo un avance tecnológico, sino también un cambio 
+        en la manera en que entendemos la inteligencia misma.
+      </p>
+    </section>
+
+    <section id="historia">
+      <h2>Historia de la Inteligencia Artificial</h2>
+      <p>
+        La historia de la IA comenzó oficialmente en 1956, cuando John McCarthy acuñó el término durante la Conferencia de Dartmouth. 
+        Sin embargo, sus bases teóricas se remontan a los trabajos de <strong>Alan Turing</strong>, quien propuso la idea 
+        de que una máquina podía imitar la mente humana.
+      </p>
+      <p>
+        Durante las décadas de 1960 y 1970, la IA experimentó un rápido crecimiento con la creación de los primeros programas 
+        capaces de resolver problemas matemáticos y jugar ajedrez. Más tarde, con el avance del poder de cómputo y el acceso 
+        a grandes volúmenes de datos, surgieron tecnologías como el <em>Machine Learning</em> (aprendizaje automático) y 
+        el <em>Deep Learning</em> (aprendizaje profundo), que permitieron a las máquinas aprender por sí mismas.
+      </p>
+
+      <div class="gallery">
+        <img src="https://upaninews.com/wp-content/uploads/2023/06/Alan-Turing-1A.jpg" alt="Alan Turing, pionero de la IA">
+        <img src="https://blog.allganize.ai/content/images/2020/08/john-mccarthy-stanford.jpg" alt="John McCarthy, creador del término IA">
+      </div>
+    </section>
+
+    <section id="aplicaciones">
+      <h2>Aplicaciones de la Inteligencia Artificial</h2>
+      <p>
+        La IA está presente en casi todos los aspectos de la vida moderna. Desde los <strong>asistentes virtuales</strong> 
+        como Siri y Alexa, hasta los sistemas de recomendación que utilizan YouTube, Netflix y Spotify. En medicina, 
+        ayuda a diagnosticar enfermedades; en educación, personaliza el aprendizaje; en la industria, optimiza la producción; 
+        y en el transporte, impulsa los vehículos autónomos.
+      </p>
+      <p>
+        Además, la inteligencia artificial se usa para mejorar la seguridad cibernética, analizar datos financieros, 
+        traducir idiomas en tiempo real y crear arte digital. Es una herramienta que combina creatividad, lógica y tecnología 
+        para mejorar la calidad de vida y simplificar tareas complejas.
+      </p>
+
+      <div class="gallery">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.jkDcYZUYA9HNjuTfp1dgpwHaDt?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Red neuronal visual">
+        <img src="https://electronicaonline.net/wp-content/uploads/2024/03/Aprendizaje-profundo.jpg" alt="Aprendizaje profundo IA">
+        <img src="https://thvnext.bing.com/th/id/OIP.ZngEPaYP458V1vWIUUbKogHaE7?o=7&cb=ucfimg2rm=3&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Asistente robótico con IA">
+      </div>
+    </section>
+
+    <section id="futuro">
+      <h2>Futuro de la Inteligencia Artificial</h2>
+      <p>
+        El futuro de la inteligencia artificial promete ser aún más sorprendente. Se espera que la IA desempeñe un papel 
+        fundamental en la exploración espacial, el desarrollo sostenible, la medicina avanzada y la creación de ciudades inteligentes.
+      </p>
+      <p>
+        Sin embargo, también plantea retos éticos importantes, como el uso responsable de los datos, la automatización del empleo 
+        y el equilibrio entre tecnología y humanidad. Los próximos años definirán cómo la IA puede coexistir con el ser humano 
+        para construir un mundo más eficiente y equitativo.
+      </p>
+    </section>
+
+    <section id="videos">
+      <h2>Videos Relacionados</h2>
+      <iframe src="https://www.youtube.com/embed/2ePf9rue1Ao" title="Introducción a la IA"></iframe>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/JMUxmLyrhSk" title="Aplicaciones de la Inteligencia Artificial - TED-Ed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+    </section>
+
+    <section id="proyectos">
+      <h2>Proyectos con Inteligencia Artificial</h2>
+      <ul>
+        <li><strong>ChatGPT</strong> — Modelo de lenguaje de OpenAI que puede conversar, redactar y razonar.</li>
+        <li><strong>Tesla Autopilot</strong> — Sistema de conducción autónoma que utiliza redes neuronales.</li>
+        <li><strong>DeepMind AlphaGo</strong> — IA que venció al campeón mundial del juego Go.</li>
+        <li><strong>DALL·E</strong> — Creador de imágenes por IA capaz de generar arte a partir de texto.</li>
+      </ul>
+    </section>
+
+    <section id="contacto" class="contacto">
+      <h2>Contacto</h2>
+      <p>¿Tienes curiosidad o dudas sobre este proyecto? Escríbeme aquí:</p>
+      <form>
+        <input type="text" placeholder="Tu nombre completo" required>
+        <input type="email" placeholder="Correo electrónico" required>
+        <textarea rows="4" placeholder="Tu mensaje..." required></textarea>
+        <button type="submit">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 — Proyecto elaborado por <strong>Eduardo Antonio Rivera Delgado</strong></p>
+    <p>Instituto Marcos Gómez Núñez | Materia: Informática | Tema: Inteligencia Artificial</p>
+  </footer>
+
+  <script>
+    // Script para ampliar imágenes
+    const imgs = document.querySelectorAll('.gallery img');
+    imgs.forEach(img => {
+      img.addEventListener('click', () => {
+        const modal = document.createElement('div');
+        modal.style.position = 'fixed';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.width = '100%';
+        modal.style.height = '100%';
+        modal.style.background = 'rgba(0,0,0,0.8)';
+        modal.style.display = 'flex';
+        modal.style.justifyContent = 'center';
+        modal.style.alignItems = 'center';
+        modal.style.zIndex = '1000';
+        modal.innerHTML = `<img src="${img.src}" style="max-width:90%;max-height:90%;border-radius:12px;">`;
+        modal.addEventListener('click', () => modal.remove());
+        document.body.appendChild(modal);
+      });
+    });
+  </script>
+</body>
+</html>
